@@ -56,6 +56,17 @@ $env:DJANGO_USE_SQLITE = "1"
 
 The generated Django migrations are applied by the setup steps above. Those steps target only the new `smartstock` database configured in the environment.
 
+## Phone-friendly demo deployment
+
+The repository includes a Render Blueprint in `render.yaml`. To publish a public HTTPS demo:
+
+1. Sign in to [Render](https://dashboard.render.com/) and connect the GitHub account that owns this repository.
+2. Open the [Render Blueprints page](https://dashboard.render.com/blueprints), choose **New Blueprint Instance**, and select `bhumichauhan754-creator/smartstock-AI`.
+3. Review the services and choose **Apply**. Render will build the Django app and create its PostgreSQL database.
+4. When the web service is live, open its `onrender.com` URL on your phone and register an account.
+
+The included free plan is for demos only: its web service sleeps after inactivity and the free PostgreSQL database expires after 30 days. Do not enter real or sensitive inventory data. For continued use, select paid persistent hosting and review its price before applying.
+
 ## Security
 
 Do not commit `.env`, passwords, secret keys, virtual environments, or database dumps. Use a unique `DJANGO_SECRET_KEY` and set `DJANGO_DEBUG=false` outside local development.
